@@ -1,97 +1,88 @@
-import { StyleSheet, View, Text, Image, TouchableOpacity } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
 import { useRouter } from 'expo-router';
 
 const buttons = [
-  { label: 'Informações', icon: 'ℹ️', route: '/informacoes', color: '#1565C0' },
-  { label: 'Financeiro', icon: '💰', route: '/financeiro', color: '#2E7D32' },
-  { label: 'Portais', icon: '🌐', route: '/portais', color: '#6A1B9A' },
-  { label: 'Contato', icon: '📞', route: '/contato', color: '#C62828' },
+  { label: 'Informações', route: '/informacoes' },
+  { label: 'Financeiro', route: '/financeiro' },
+  { label: 'Portais', route: '/portais' },
+  { label: 'Contato', route: '/contato' },
 ];
 
 export default function HomeScreen() {
   const router = useRouter();
 
   return (
-    <View style={styles.container}>
-      <Image
-        source={require('@/assets/images/senai-logo.png')}
-        style={styles.logoTop}
-        resizeMode="contain"
-      />
+    <SafeAreaView style={styles.wrapper}>
+      <View style={styles.container}>
+        <Text style={styles.title}>App Senai</Text>
 
-      <Text style={styles.name}>Gustavo</Text>
-      <Text style={styles.info}>Curso: Dev de Sistemas</Text>
-      <Text style={styles.info}>Número: 34225454</Text>
-
-      <View style={styles.grid}>
-        {buttons.map((btn) => (
-          <TouchableOpacity
-            key={btn.route}
-            style={[styles.card, { backgroundColor: btn.color }]}
-            onPress={() => router.push(btn.route as any)}
-            activeOpacity={0.8}
-          >
-            <Text style={styles.cardIcon}>{btn.icon}</Text>
-            <Text style={styles.cardLabel}>{btn.label}</Text>
-          </TouchableOpacity>
-        ))}
+        <View style={styles.buttonList}>
+          {buttons.map((btn) => (
+            <TouchableOpacity
+              key={btn.route}
+              style={styles.button}
+              onPress={() => router.push(btn.route as any)}
+              activeOpacity={0.75}
+            >
+              <Text style={styles.buttonText}>{btn.label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
       </View>
-    </View>
+
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>Projeto de estudo Alunos-DS-SENAI</Text>
+        <Text style={styles.footerText}>Desenvolvido Por Yuri</Text>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  wrapper: {
+    flex: 1,
+    backgroundColor: '#1a2035',
+  },
   container: {
     flex: 1,
+    backgroundColor: '#5c8a6e',
     alignItems: 'center',
-    backgroundColor: '#F5F5F5',
-    paddingTop: 60,
-    paddingHorizontal: 20,
+    justifyContent: 'center',
+    paddingHorizontal: 40,
+    gap: 20,
   },
-  logoTop: {
-    width: 200,
-    height: 80,
-    marginBottom: 16,
+  title: {
+    fontSize: 22,
+    color: '#ffffff',
+    fontWeight: '500',
+    marginBottom: 12,
+    letterSpacing: 0.5,
   },
-  name: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    marginBottom: 6,
-    color: '#1A1A1A',
-  },
-  info: {
-    fontSize: 16,
-    marginBottom: 4,
-    color: '#555',
-  },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    marginTop: 32,
+  buttonList: {
     width: '100%',
     gap: 16,
   },
-  card: {
-    width: '47%',
-    aspectRatio: 1,
-    borderRadius: 16,
+  button: {
+    backgroundColor: '#7b96d4',
+    borderRadius: 50,
+    paddingVertical: 16,
     alignItems: 'center',
-    justifyContent: 'center',
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
   },
-  cardIcon: {
-    fontSize: 36,
-    marginBottom: 10,
-  },
-  cardLabel: {
-    fontSize: 15,
-    fontWeight: '700',
-    color: '#fff',
+  buttonText: {
+    color: '#e8c84a',
+    fontSize: 16,
+    fontWeight: '500',
     letterSpacing: 0.3,
+  },
+  footer: {
+    backgroundColor: '#1a2035',
+    alignItems: 'center',
+    paddingVertical: 20,
+    gap: 4,
+  },
+  footerText: {
+    color: '#c8a83a',
+    fontSize: 13,
+    fontWeight: '400',
   },
 });
