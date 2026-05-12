@@ -13,19 +13,19 @@ export default function ContatoScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>Contato</Text>
 
-        <Text style={styles.sectionTitle}>SENAI - Unidade</Text>
-        <Text style={styles.item}>Endereço: Av. Paulista, 1313 — São Paulo, SP</Text>
+        <Text style={styles.sectionTitle}>SENAI Bahia</Text>
+        <Text style={styles.item}>Endereço: Av. Luis Viana Filho, 6775 — Paralela, Salvador, BA</Text>
         <Text style={styles.item}>Horário: Seg a Sex 07h–22h / Sáb 07h–13h</Text>
 
-        <TouchableOpacity onPress={() => Linking.openURL('tel:+551132281600')}>
-          <Text style={[styles.item, styles.link]}>Telefone: (11) 3228-1600</Text>
+        <TouchableOpacity onPress={() => Linking.openURL('tel:+557132729500')}>
+          <Text style={[styles.item, styles.link]}>Telefone: (71) 3272-9500</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => Linking.openURL('mailto:atendimento@sp.senai.br')}>
-          <Text style={[styles.item, styles.link]}>E-mail: atendimento@sp.senai.br</Text>
+        <TouchableOpacity onPress={() => Linking.openURL('mailto:atendimento@fieb.org.br')}>
+          <Text style={[styles.item, styles.link]}>E-mail: atendimento@fieb.org.br</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => Linking.openURL('https://wa.me/551132281600')}>
+        <TouchableOpacity onPress={() => Linking.openURL('https://wa.me/557132729500')}>
           <Text style={[styles.item, styles.link]}>WhatsApp</Text>
         </TouchableOpacity>
       </ScrollView>

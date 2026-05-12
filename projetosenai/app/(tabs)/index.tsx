@@ -32,7 +32,7 @@ export default function HomeScreen() {
 
       <View style={styles.footer}>
         <Text style={styles.footerText}>Projeto de estudo Alunos-DS-SENAI</Text>
-        <Text style={styles.footerText}>Desenvolvido Por Yuri</Text>
+        <Text style={styles.footerText}>Desenvolvido Por Gustavo Pereira Santana</Text>
       </View>
     </SafeAreaView>
   );
