@@ -2,10 +2,10 @@ import { StyleSheet, Text, TouchableOpacity, ScrollView, SafeAreaView, Linking }
 import { useRouter } from 'expo-router';
 
 const portais = [
-  { nome: 'Portal do Aluno', url: 'https://www.sp.senai.br' },
+  { nome: 'Portal do Aluno SENAI Bahia', url: 'https://www.ba.senai.br' },
   { nome: 'EAD SENAI', url: 'https://ead.senai.br' },
-  { nome: 'Biblioteca Virtual', url: 'https://www.sp.senai.br' },
-  { nome: 'Portal de Estágios', url: 'https://www.sp.senai.br' },
+  { nome: 'Biblioteca Virtual', url: 'https://www.ba.senai.br' },
+  { nome: 'Portal de Estágios', url: 'https://www.ba.senai.br' },
 ];
 
 export default function PortaisScreen() {
