@@ -17,6 +17,10 @@ export default function RootLayout() {
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        <Stack.Screen name="informacoes" options={{ headerShown: false }} />
+        <Stack.Screen name="financeiro" options={{ headerShown: false }} />
+        <Stack.Screen name="portais" options={{ headerShown: false }} />
+        <Stack.Screen name="contato" options={{ headerShown: false }} />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>
