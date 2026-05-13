@@ -1,10 +1,11 @@
-import { StyleSheet, View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, SafeAreaView, Image } from 'react-native';
 import { useRouter } from 'expo-router';
 
 const buttons = [
   { label: 'Informações', route: '/informacoes' },
   { label: 'Financeiro', route: '/financeiro' },
   { label: 'Portais', route: '/portais' },
+  { label: 'Calendário Acadêmico', route: '/calendario' },
   { label: 'Contato', route: '/contato' },
 ];
 
@@ -14,7 +15,11 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.wrapper}>
       <View style={styles.container}>
-        <Text style={styles.title}>App Senai</Text>
+        <Image
+          source={require('../../assets/images/senai-logo.png')}
+          style={styles.logo}
+          resizeMode="contain"
+        />
 
         <View style={styles.buttonList}>
           {buttons.map((btn) => (
@@ -41,22 +46,20 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   wrapper: {
     flex: 1,
-    backgroundColor: '#1a2035',
+    backgroundColor: '#0047AB',
   },
   container: {
     flex: 1,
-    backgroundColor: '#5c8a6e',
+    backgroundColor: '#0047AB',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 40,
     gap: 20,
   },
-  title: {
-    fontSize: 22,
-    color: '#ffffff',
-    fontWeight: '500',
+  logo: {
+    width: 200,
+    height: 100,
     marginBottom: 12,
-    letterSpacing: 0.5,
   },
   buttonList: {
     width: '100%',
@@ -69,7 +72,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonText: {
-    color: '#e8c84a',
+    color: '#ffffff',
     fontSize: 16,
     fontWeight: '500',
     letterSpacing: 0.3,
@@ -81,7 +84,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   footerText: {
-    color: '#c8a83a',
+    color: '#ffffff',
     fontSize: 13,
     fontWeight: '400',
   },
